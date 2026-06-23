@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emma – Seniorenlotsin | Pflegeberatung</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Source+Sans+3:wght@300;400;600&display=swap');
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --gruen:       #4A7C6F;
+  --gruen-dunkel:#34594E;
+  --gruen-hell:  #6B9E90;
+  --gruen-blass: #E8F2EF;
+  --terra:       #C4785A;
+  --terra-hell:  #E09A7C;
+  --creme:       #FAFAF7;
+  --sand:        #EDE5D8;
+  --dunkel:      #1E1E1E;
+  --mittel:      #5A5A5A;
+  --weiss:       #FFFFFF;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Source Sans 3', sans-serif;
+  background: var(--creme);
+  color: var(--dunkel);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(250,250,247,0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(74,124,111,0.15);
+  padding: 0 40px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--gruen);
+  text-decoration: none;
+}
+
+.nav-logo span {
+  color: var(--terra);
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--mittel);
+  text-decoration: none;
+  letter-spacing: 0.5px;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--gruen); }
+
+.nav-cta {
+  background: var(--terra);
+  color: var(--weiss) !important;
+  padding: 8px 20px;
+  border-radius: 24px;
+  font-weight: 600 !important;
+  transition: background 0.2s !important;
+}
+
+.nav-cta:hover { background: var(--gruen) !important; color: var(--weiss) !important; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background: var(--gruen);
+  position: relative;
+  overflow: hidden;
+  padding: 100px 40px 80px;
+}
+
+/* Dekorative Kreise im Hintergrund */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -120px; right: -120px;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -160px; left: 20%;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.03);
+}
+
+.hero-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--terra-hell);
+  margin-bottom: 20px;
+}
+
+.hero-headline {
+  font-family: 'Playfair Display', serif;
+  font-size: 56px;
+  font-weight: 700;
+  color: var(--weiss);
+  line-height: 1.1;
+  margin-bottom: 24px;
+}
+
+.hero-headline em {
+  font-style: italic;
+  color: var(--terra-hell);
+}
+
+.hero-text {
+  font-size: 18px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.80);
+  line-height: 1.7;
+  margin-bottom: 40px;
+  max-width: 440px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  background: var(--terra);
+  color: var(--weiss);
+  padding: 14px 32px;
+  border-radius: 32px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  transition: background 0.2s, transform 0.2s;
+  display: inline-block;
+}
+
+.btn-primary:hover { background: #a85f43; transform: translateY(-2px); }
+
+.btn-outline {
+  border: 2px solid rgba(255,255,255,0.4);
+  color: var(--weiss);
+  padding: 14px 32px;
+  border-radius: 32px;
+  text-decoration: none;
+  font-weight: 400;
+  font-size: 15px;
+  transition: border-color 0.2s, background 0.2s;
+  display: inline-block;
+}
+
+.btn-outline:hover { border-color: rgba(255,255,255,0.8); background: rgba(255,255,255,0.08); }
+
+/* Hero rechts – Portrait-Karte */
+.hero-card {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 24px;
+  padding: 48px 40px;
+  text-align: center;
+  backdrop-filter: blur(4px);
+}
+
+.hero-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: var(--gruen-hell);
+  border: 4px solid rgba(255,255,255,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 56px;
+  margin: 0 auto 24px;
+}
+
+.hero-card-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--weiss);
+  margin-bottom: 8px;
+}
+
+.hero-card-title {
+  font-size: 14px;
+  color: rgba(255,255,255,0.65);
+  font-weight: 300;
+  line-height: 1.5;
+  margin-bottom: 28px;
+}
+
+.hero-quals {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+}
+
+.qual-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+
+.qual-icon { font-size: 18px; }
+
+.qual-text {
+  font-size: 14px;
+  color: rgba(255,255,255,0.85);
+  font-weight: 300;
+}
+
+/* ── WAVE ── */
+.wave-divider {
+  display: block;
+  width: 100%;
+  margin-top: -2px;
+  background: var(--gruen);
+}
+
+/* ── LEISTUNGEN ── */
+.section-leistungen {
+  padding: 96px 40px;
+  background: var(--creme);
+}
+
+.section-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--terra);
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 40px;
+  font-weight: 600;
+  color: var(--dunkel);
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+
+.section-intro {
+  font-size: 17px;
+  font-weight: 300;
+  color: var(--mittel);
+  max-width: 560px;
+  margin-bottom: 56px;
+  line-height: 1.7;
+}
+
+.leistungen-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.leistung-card {
+  background: var(--weiss);
+  border-radius: 16px;
+  padding: 32px 28px;
+  border: 1px solid rgba(74,124,111,0.12);
+  transition: box-shadow 0.25s, transform 0.25s;
+  position: relative;
+  overflow: hidden;
+}
+
+.leistung-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 4px;
+  background: var(--gruen);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+
+.leistung-card:hover { box-shadow: 0 8px 32px rgba(74,124,111,0.15); transform: translateY(-4px); }
+.leistung-card:hover::before { transform: scaleX(1); }
+
+.leistung-icon {
+  font-size: 36px;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.leistung-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--gruen-dunkel);
+  margin-bottom: 10px;
+}
+
+.leistung-card p {
+  font-size: 15px;
+  color: var(--mittel);
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+/* ── FORMATE ── */
+.section-formate {
+  padding: 96px 40px;
+  background: var(--sand);
+}
+
+.formate-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.formate-text .section-title { font-size: 36px; }
+
+.formate-list {
+  list-style: none;
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.format-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--weiss);
+  border-radius: 14px;
+  padding: 18px 22px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+}
+
+.format-icon-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--gruen);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.format-info h4 {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--dunkel);
+  margin-bottom: 2px;
+}
+
+.format-info p {
+  font-size: 13px;
+  color: var(--mittel);
+  font-weight: 300;
+}
+
+/* Rechte Seite – Zitat-Block */
+.formate-quote {
+  background: var(--gruen);
+  border-radius: 24px;
+  padding: 56px 48px;
+  color: var(--weiss);
+  position: relative;
+}
+
+.formate-quote::before {
+  content: '„';
+  font-family: 'Playfair Display', serif;
+  font-size: 120px;
+  color: rgba(255,255,255,0.10);
+  position: absolute;
+  top: -20px;
+  left: 24px;
+  line-height: 1;
+}
+
+.quote-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.5;
+  color: rgba(255,255,255,0.95);
+  margin-bottom: 28px;
+  position: relative;
+  z-index: 1;
+}
+
+.quote-attr {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--terra-hell);
+}
+
+/* ── ÜBER EMMA ── */
+.section-ueber {
+  padding: 96px 40px;
+  background: var(--creme);
+}
+
+.ueber-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.ueber-visual {
+  background: var(--gruen-blass);
+  border-radius: 24px;
+  padding: 48px;
+  text-align: center;
+}
+
+.ueber-avatar {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: var(--gruen);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 64px;
+  margin: 0 auto 24px;
+  box-shadow: 0 8px 32px rgba(74,124,111,0.25);
+}
+
+.ueber-name-big {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--gruen-dunkel);
+  margin-bottom: 8px;
+}
+
+.ueber-beruf {
+  font-size: 14px;
+  color: var(--mittel);
+  font-weight: 300;
+  line-height: 1.5;
+  margin-bottom: 28px;
+}
+
+.qual-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.qual-badge {
+  background: var(--gruen);
+  color: var(--weiss);
+  border-radius: 20px;
+  padding: 6px 16px;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.ueber-text .section-title { font-size: 34px; }
+
+.ueber-body {
+  font-size: 16px;
+  font-weight: 300;
+  color: var(--mittel);
+  line-height: 1.8;
+  margin-top: 24px;
+}
+
+.ueber-body p + p { margin-top: 16px; }
+
+/* ── KONTAKT ── */
+.section-kontakt {
+  padding: 96px 40px;
+  background: var(--dunkel);
+}
+
+.kontakt-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.kontakt-eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--terra-hell);
+  margin-bottom: 16px;
+}
+
+.kontakt-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  font-weight: 600;
+  color: var(--weiss);
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+
+.kontakt-sub {
+  font-size: 17px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.60);
+  margin-bottom: 56px;
+}
+
+.kontakt-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  max-width: 600px;
+  margin: 0 auto 48px;
+}
+
+.kontakt-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 16px;
+  padding: 28px 24px;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.kontakt-card:hover { background: rgba(255,255,255,0.10); transform: translateY(-2px); }
+
+.kontakt-card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--gruen);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.kontakt-card-info {
+  text-align: left;
+}
+
+.kontakt-card-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.40);
+  margin-bottom: 4px;
+}
+
+.kontakt-card-value {
+  font-size: 15px;
+  color: var(--weiss);
+  font-weight: 400;
+}
+
+.btn-terra-big {
+  background: var(--terra);
+  color: var(--weiss);
+  padding: 18px 48px;
+  border-radius: 40px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 17px;
+  display: inline-block;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.btn-terra-big:hover { background: #a85f43; transform: translateY(-2px); }
+
+/* ── FOOTER ── */
+footer {
+  background: #111;
+  padding: 32px 40px;
+  text-align: center;
+}
+
+.footer-text {
+  font-size: 13px;
+  color: rgba(255,255,255,0.30);
+  font-weight: 300;
+}
+
+.footer-text a {
+  color: rgba(255,255,255,0.50);
+  text-decoration: none;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .hero { padding: 100px 24px 60px; }
+  .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+  .hero-headline { font-size: 38px; }
+  .hero-card { display: none; }
+  .section-leistungen, .section-formate, .section-ueber, .section-kontakt { padding: 64px 24px; }
+  .leistungen-grid { grid-template-columns: 1fr; }
+  .formate-layout, .ueber-layout { grid-template-columns: 1fr; gap: 40px; }
+  .kontakt-cards { grid-template-columns: 1fr; }
+  .section-title { font-size: 30px; }
+  .kontakt-title { font-size: 30px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <a href="#" class="nav-logo">Emma<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#leistungen">Leistungen</a></li>
+    <li><a href="#beratung">Beratung</a></li>
+    <li><a href="#ueber">Über mich</a></li>
+    <li><a href="#kontakt" class="nav-cta">Termin buchen</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text-block">
+      <p class="hero-eyebrow">Seniorenlotsin · Pflegeberatung</p>
+      <h1 class="hero-headline">Ihr Weg durch den<br><em>Pflegedschungel</em> –<br>ich begleite Sie.</h1>
+      <p class="hero-text">Kompetente Beratung zu Pflegegeld, Schwerbehindertenausweis, Widersprüchen und psychosozialer Unterstützung – dort, wo Sie sich wohl fühlen.</p>
+      <div class="hero-buttons">
+        <a href="#kontakt" class="btn-primary">Jetzt Termin vereinbaren</a>
+        <a href="#leistungen" class="btn-outline">Meine Leistungen</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-avatar">👩‍⚕️</div>
+      <p class="hero-card-name">Emma</p>
+      <p class="hero-card-title">Seniorenlotsin<br>Krankenschwester &amp; Sozialpädagogin</p>
+      <div class="hero-quals">
+        <div class="qual-row">
+          <span class="qual-icon">🎓</span>
+          <span class="qual-text">Examinierte Krankenschwester</span>
+        </div>
+        <div class="qual-row">
+          <span class="qual-icon">🤝</span>
+          <span class="qual-text">Sozialpädagogin</span>
+        </div>
+        <div class="qual-row">
+          <span class="qual-icon">💚</span>
+          <span class="qual-text">Pflegeberaterin &amp; Lotsin</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAVE -->
+<svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="display:block;width:100%;margin-top:-2px;background:#FAFAF7;">
+  <path d="M0,0 C360,60 1080,0 1440,40 L1440,0 Z" fill="#4A7C6F"/>
+</svg>
+
+<!-- LEISTUNGEN -->
+<section class="section-leistungen" id="leistungen">
+  <div class="section-inner">
+    <p class="section-eyebrow">Was ich anbiete</p>
+    <h2 class="section-title">Meine Leistungen</h2>
+    <p class="section-intro">Von der ersten Orientierung bis zum Widerspruch – ich begleite Sie durch alle Schritte rund um Pflege, Recht und persönliches Wohlbefinden.</p>
+    <div class="leistungen-grid">
+      <div class="leistung-card">
+        <span class="leistung-icon">💰</span>
+        <h3>Pflegegeld-Beratung</h3>
+        <p>Anträge, Einstufungen und alles rund ums Pflegegeld – besonders wenn die Leistungen nicht ausreichen oder ein Heimeinzug droht.</p>
+      </div>
+      <div class="leistung-card">
+        <span class="leistung-icon">♿</span>
+        <h3>Schwerbehindertenausweis</h3>
+        <p>Begleitung durch den Antrags- und Begutachtungsprozess, damit Sie alle Vergünstigungen erhalten, die Ihnen zustehen.</p>
+      </div>
+      <div class="leistung-card">
+        <span class="leistung-icon">⚖️</span>
+        <h3>Widersprüche &amp; Klagen</h3>
+        <p>Wenn Bescheide nicht korrekt sind: Unterstützung beim Widerspruch und bei Klagen gegen Entscheidungen der Pflegekassen.</p>
+      </div>
+      <div class="leistung-card">
+        <span class="leistung-icon">🌴</span>
+        <h3>Urlaub trotz Pflege</h3>
+        <p>Auch als pflegebedürftige Person oder pflegende Angehörige haben Sie ein Recht auf Erholung. Ich zeige Ihnen den Weg dorthin.</p>
+      </div>
+      <div class="leistung-card">
+        <span class="leistung-icon">🏠</span>
+        <h3>Zuhause gepflegt bleiben</h3>
+        <p>Wenn das Pflegegeld nicht reicht: gemeinsam Lösungen entwickeln, damit der Verbleib in den eigenen vier Wänden möglich bleibt.</p>
+      </div>
+      <div class="leistung-card">
+        <span class="leistung-icon">🤝</span>
+        <h3>Psychosoziale Beratung</h3>
+        <p>Entlastende Gespräche für Betroffene und Angehörige – einfühlsam, vertraulich und ganz ohne Zeitdruck.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BERATUNGSFORMATE -->
+<section class="section-formate" id="beratung">
+  <div class="section-inner">
+    <div class="formate-layout">
+      <div class="formate-text">
+        <p class="section-eyebrow">Flexibel &amp; persönlich</p>
+        <h2 class="section-title">Beratung, die zu Ihnen kommt</h2>
+        <p style="font-size:16px;font-weight:300;color:var(--mittel);margin-top:16px;">Sie wählen den Ort und das Format – ich passe mich an Ihre Lebenssituation an.</p>
+        <ul class="formate-list">
+          <li class="format-item">
+            <div class="format-icon-circle">🏠</div>
+            <div class="format-info">
+              <h4>Bei Ihnen zuhause</h4>
+              <p>In vertrauter Umgebung, ganz entspannt</p>
+            </div>
+          </li>
+          <li class="format-item">
+            <div class="format-icon-circle">☕</div>
+            <div class="format-info">
+              <h4>Im Café</h4>
+              <p>Bei einer Tasse Kaffee und Kuchen</p>
+            </div>
+          </li>
+          <li class="format-item">
+            <div class="format-icon-circle">🌳</div>
+            <div class="format-info">
+              <h4>Beim Spaziergang</h4>
+              <p>Bewegung und Gespräch in einem</p>
+            </div>
+          </li>
+          <li class="format-item">
+            <div class="format-icon-circle">💻</div>
+            <div class="format-info">
+              <h4>Online via Zoom oder Teams</h4>
+              <p>Bequem von überall aus</p>
+            </div>
+          </li>
+          <li class="format-item">
+            <div class="format-icon-circle">📞</div>
+            <div class="format-info">
+              <h4>Per Telefon</h4>
+              <p>Einfach, direkt und unkompliziert</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <div class="formate-quote">
+          <p class="quote-text">Gemeinsam die besten Lösungen finden – für ein selbstbestimmtes Leben im Alter.</p>
+          <p class="quote-attr">— Emma, Seniorenlotsin</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ÜBER EMMA -->
+<section class="section-ueber" id="ueber">
+  <div class="section-inner">
+    <div class="ueber-layout">
+      <div class="ueber-visual">
+        <div class="ueber-avatar">👩‍⚕️</div>
+        <p class="ueber-name-big">Emma</p>
+        <p class="ueber-beruf">Krankenschwester &amp; Sozialpädagogin<br>Seniorenlotsin</p>
+        <div class="qual-badges">
+          <span class="qual-badge">Krankenschwester</span>
+          <span class="qual-badge">Sozialpädagogin</span>
+          <span class="qual-badge">Pflegeberaterin</span>
+          <span class="qual-badge">Seniorenlotsin</span>
+        </div>
+      </div>
+      <div class="ueber-text">
+        <p class="section-eyebrow">Über mich</p>
+        <h2 class="section-title">Mit Herz und Fachkenntnis an Ihrer Seite</h2>
+        <div class="ueber-body">
+          <p>Als examinierte Krankenschwester und Sozialpädagogin bringe ich jahrelange Erfahrung aus beiden Welten mit: medizinisches Fachwissen und das tiefe Verständnis für soziale Zusammenhänge und menschliche Bedürfnisse.</p>
+          <p>Als Seniorenlotsin helfe ich Ihnen, den Überblick zu behalten – ob bei Anträgen, rechtlichen Fragen oder einfach wenn Sie jemanden brauchen, der zuhört und mit Ihnen gemeinsam den nächsten Schritt plant.</p>
+          <p>Mein Versprechen: Ich nehme mir Zeit für Sie. Kein Formulardschungel, keine Warteschleifen – nur ein echtes Gespräch auf Augenhöhe.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section class="section-kontakt" id="kontakt">
+  <div class="kontakt-inner">
+    <p class="kontakt-eyebrow">Ich freue mich auf Sie</p>
+    <h2 class="kontakt-title">Jetzt Kontakt aufnehmen</h2>
+    <p class="kontakt-sub">Rufen Sie an, schreiben Sie eine E-Mail oder vereinbaren Sie direkt einen Termin – ganz unkompliziert.</p>
+    <div class="kontakt-cards">
+      <a href="tel:017664443851" class="kontakt-card">
+        <div class="kontakt-card-icon">📞</div>
+        <div class="kontakt-card-info">
+          <p class="kontakt-card-label">Telefon</p>
+          <p class="kontakt-card-value">0176 6444 3851</p>
+        </div>
+      </a>
+      <a href="mailto:beratung_pflege@web.de" class="kontakt-card">
+        <div class="kontakt-card-icon">✉️</div>
+        <div class="kontakt-card-info">
+          <p class="kontakt-card-label">E-Mail</p>
+          <p class="kontakt-card-value">beratung_pflege@web.de</p>
+        </div>
+      </a>
+    </div>
+    <a href="mailto:beratung_pflege@web.de" class="btn-terra-big">Termin anfragen</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p class="footer-text">© 2026 Emma – Seniorenlotsin · Pflegeberatung &amp; Begleitung · <a href="mailto:beratung_pflege@web.de">beratung_pflege@web.de</a></p>
+</footer>
+
+</body>
+</html>
